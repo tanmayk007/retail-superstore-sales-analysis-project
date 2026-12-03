@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Database | Retail Superstore Sales Analysis</title><link rel="stylesheet" href="css/style.css"></head><body>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="index.html"><span class="brand-mark">RS</span><span><strong>Retail Superstore</strong><small>Sales Analysis Project</small></span></a>
+    <div class="nav-wrap">
+      <nav class="site-nav" aria-label="Main navigation">
+        <a class="" href="index.html">Home</a>
+        <a class="active" href="database.html">Database</a>
+        <a class="" href="analysis.html">Analysis</a>
+      </nav>
+      <button class="theme-button" id="themeButton" type="button">🌙 Dark Mode</button>
+    </div>
+  </div>
+</header>
+<main>
+  <h1 class="page-title">Database Design and SQL</h1>
+  <p class="page-intro">The Retail Sales database is implemented in MySQL using nine related tables and a view named <code>v_sales_flat</code>.</p>
+
+  <section class="section" aria-labelledby="er-title">
+    <div class="section-heading"><h2 id="er-title">Entity Relationship Diagram</h2><p>Relationships between the nine database tables</p></div>
+    <div class="panel"><img class="diagram" src="er_diagram.png" alt="Entity relationship diagram showing regions, states, locations, customers, sub-categories, products, orders, order items and order returns"><a class="diagram-link" href="er_diagram.png" target="_blank" rel="noopener">Open ER diagram in full size</a></div>
+  </section>
+
+  <section class="section" aria-labelledby="schema-title">
+    <div class="section-heading"><h2 id="schema-title">Relational Schema and Keys</h2><p>Primary keys (PK) uniquely identify rows; foreign keys (FK) connect related tables.</p></div>
+    <div class="table-wrap"><table><thead><tr><th>Table</th><th>Primary Key</th><th>Foreign Key(s)</th><th>Other constraints / notes</th></tr></thead><tbody>
+      <tr><td>regions</td><td>region_name</td><td>—</td><td>manager_name is UNIQUE and NOT NULL</td></tr>
+      <tr><td>states</td><td>state_name</td><td>region_name → regions</td><td>region_name is NOT NULL</td></tr>
+      <tr><td>locations</td><td>location_id</td><td>state_name → states</td><td>(city, state_name, postal_code) UNIQUE; postal_code may be NULL</td></tr>
+      <tr><td>customers</td><td>customer_id</td><td>—</td><td>segment limited to Consumer, Corporate or Home Office</td></tr>
+      <tr><td>sub_categories</td><td>sub_category_id</td><td>—</td><td>sub_category_name UNIQUE; category limited to three categories</td></tr>
+      <tr><td>products</td><td>product_id</td><td>sub_category_id → sub_categories</td><td>Product belongs to one sub-category</td></tr>
+      <tr><td>orders</td><td>order_id</td><td>customer_id → customers; location_id → locations</td><td>ship_date ≥ order_date; valid ship modes</td></tr>
+      <tr><td>order_items</td><td>order_item_id (source Row ID)</td><td>order_id → orders; product_id → products</td><td>quantity &gt; 0; sales ≥ 0; discount between 0 and 1</td></tr>
+      <tr><td>order_returns</td><td>order_id</td><td>order_id → orders</td><td>One row per returned order; duplicate return rows removed</td></tr>
+    </tbody></table></div>
+    <p class="filter-note">The <code>v_sales_flat</code> view joins these tables to provide one row per order line for analysis.</p>
+  </section>
+
+  <section class="section" aria-labelledby="sample-title">
+    <div class="section-heading"><h2 id="sample-title">Sample Data</h2><p>Examples taken from the project dataset (not the full database).</p></div>
+    <h3>Sample customers</h3>
+    <div class="table-wrap"><table><thead><tr><th>Customer ID</th><th>Customer Name</th><th>Segment</th></tr></thead><tbody>
+      <tr><td>CG-12520</td><td>Claire Gute</td><td>Consumer</td></tr><tr><td>DV-13045</td><td>Darrin Van Huff</td><td>Corporate</td></tr><tr><td>SO-20335</td><td>Sean O'Donnell</td><td>Consumer</td></tr><tr><td>BH-11710</td><td>Brosina Hoffman</td><td>Consumer</td></tr>
+    </tbody></table></div>
+    <h3 style="margin-top:18px">Sample order lines</h3>
+    <div class="table-wrap"><table><thead><tr><th>Row ID</th><th>Order ID</th><th>Customer</th><th>Category</th><th>Product</th><th>Quantity</th><th>Sales (USD)</th></tr></thead><tbody>
+      <tr><td>1</td><td>CA-2017-152156</td><td>Claire Gute</td><td>Furniture</td><td>Bush Somerset Collection Bookcase</td><td>2</td><td>261.96</td></tr>
+      <tr><td>2</td><td>CA-2017-152156</td><td>Claire Gute</td><td>Furniture</td><td>Hon Deluxe Fabric Upholstered Stacking Chairs</td><td>3</td><td>731.94</td></tr>
+      <tr><td>3</td><td>CA-2017-138688</td><td>Darrin Van Huff</td><td>Office Supplies</td><td>Self-Adhesive Address Labels</td><td>2</td><td>14.62</td></tr>
+      <tr><td>4</td><td>US-2016-108966</td><td>Sean O'Donnell</td><td>Furniture</td><td>Bretford CR4500 Series Slim Rectangular Table</td><td>5</td><td>957.58</td></tr>
+    </tbody></table></div>
+  </section>
+
+  <section class="section" aria-labelledby="queries-title">
+    <div class="section-heading"><h2 id="queries-title">SQL Queries and Outputs</h2><p>Nine queries are included in the project. Select each query to view its SQL and output.</p></div>
+    <details class="query"><summary>Q1. Total sales and profit by region</summary><div class="query-content"><h4>SQL</h4><pre><code>SELECT r.region_name AS region, ROUND(SUM(oi.sales), 2) AS total_sales, ROUND(SUM(oi.profit), 2) AS total_profit
+FROM order_items oi
+JOIN orders o ON oi.order_id = o.order_id
+JOIN locations l ON o.location_id = l.location_id
+JOIN states s ON l.state_name = s.state_name
+JOIN regions r ON s.region_name = r.region_name
+GROUP BY r.region_name
+ORDER BY total_sales DESC;</code></pre><h4>Output</h4><div class="table-wrap"><table><thead><tr><th>Region</th><th>Total sales (USD)</th><th>Total profit (USD)</th></tr></thead><tbody><tr><td>West</td><td>$725,457.82</td><td>$108,418.45</td></tr><tr><td>East</td><td>$678,781.24</td><td>$91,522.78</td></tr><tr><td>Central</td><td>$501,239.89</td><td>$39,706.36</td></tr><tr><td>South</td><td>$391,721.91</td><td>$46,749.43</td></tr></tbody></table></div></div></details>
+<details class="query"><summary>Q2. Top 10 customers by total sales</summary><div class="query-content"><h4>SQL</h4><pre><code>SELECT c.customer_id, c.customer_name, c.segment, ROUND(SUM(oi.sales), 2) AS total_sales
+FROM customers c
+JOIN orders o ON c.customer_id = o.customer_id
+JOIN order_items oi ON o.order_id = oi.order_id
+GROUP BY c.customer_id, c.customer_name, c.segment
+ORDER BY total_sales DESC
+LIMIT 10;</code></pre><h4>Output</h4><div class="table-wrap"><table><thead><tr><th>Customer ID</th><th>Customer name</th><th>Segment</th><th>Total sales (USD)</th></tr></thead><tbody><tr><td>SM-20320</td><td>Sean Miller</td><td>Home Office</td><td>$25,043.05</td></tr><tr><td>TC-20980</td><td>Tamara Chand</td><td>Corporate</td><td>$19,052.22</td></tr><tr><td>RB-19360</td><td>Raymond Buch</td><td>Consumer</td><td>$15,117.34</td></tr><tr><td>TA-21385</td><td>Tom Ashbrook</td><td>Home Office</td><td>$14,595.62</td></tr><tr><td>AB-10105</td><td>Adrian Barton</td><td>Consumer</td><td>$14,473.57</td></tr><tr><td>KL-16645</td><td>Ken Lonsdale</td><td>Consumer</td><td>$14,175.23</td></tr><tr><td>SC-20095</td><td>Sanjit Chand</td><td>Consumer</td><td>$14,142.33</td></tr><tr><td>HL-15040</td><td>Hunter Lopez</td><td>Consumer</td><td>$12,873.30</td></tr><tr><td>SE-20110</td><td>Sanjit Engle</td><td>Consumer</td><td>$12,209.44</td></tr><tr><td>CC-12370</td><td>Christopher Conant</td><td>Consumer</td><td>$12,129.07</td></tr></tbody></table></div></div></details>
+<details class="query"><summary>Q3. Sales and profit by category and sub-category (all 17 sub-categories)</summary><div class="query-content"><h4>SQL</h4><pre><code>SELECT sc.category_name AS category, sc.sub_category_name AS sub_category,
+       ROUND(SUM(oi.sales), 2) AS total_sales, ROUND(SUM(oi.profit), 2) AS total_profit
+FROM order_items oi
+JOIN products p ON oi.product_id = p.product_id
+JOIN sub_categories sc ON p.sub_category_id = sc.sub_category_id
+GROUP BY sc.category_name, sc.sub_category_name
+ORDER BY total_profit DESC;</code></pre><h4>Output</h4><div class="table-wrap"><table><thead><tr><th>Category</th><th>Sub-category</th><th>Total sales (USD)</th><th>Total profit (USD)</th></tr></thead><tbody><tr><td>Technology</td><td>Copiers</td><td>$149,528.03</td><td>$55,617.82</td></tr><tr><td>Technology</td><td>Phones</td><td>$330,007.05</td><td>$44,515.73</td></tr><tr><td>Technology</td><td>Accessories</td><td>$167,380.32</td><td>$41,936.64</td></tr><tr><td>Office Supplies</td><td>Paper</td><td>$78,479.21</td><td>$34,053.57</td></tr><tr><td>Office Supplies</td><td>Binders</td><td>$203,412.73</td><td>$30,221.76</td></tr><tr><td>Furniture</td><td>Chairs</td><td>$328,449.10</td><td>$26,590.17</td></tr><tr><td>Office Supplies</td><td>Storage</td><td>$223,843.61</td><td>$21,278.83</td></tr><tr><td>Office Supplies</td><td>Appliances</td><td>$107,532.16</td><td>$18,138.01</td></tr><tr><td>Furniture</td><td>Furnishings</td><td>$91,705.16</td><td>$13,059.14</td></tr><tr><td>Office Supplies</td><td>Envelopes</td><td>$16,476.40</td><td>$6,964.18</td></tr><tr><td>Office Supplies</td><td>Art</td><td>$27,118.79</td><td>$6,527.79</td></tr><tr><td>Office Supplies</td><td>Labels</td><td>$12,486.31</td><td>$5,546.25</td></tr><tr><td>Technology</td><td>Machines</td><td>$189,238.63</td><td>$3,384.76</td></tr><tr><td>Office Supplies</td><td>Fasteners</td><td>$3,024.28</td><td>$949.52</td></tr><tr><td>Office Supplies</td><td>Supplies</td><td>$46,673.54</td><td>-$1,189.10</td></tr><tr><td>Furniture</td><td>Bookcases</td><td>$114,880.00</td><td>-$3,472.56</td></tr><tr><td>Furniture</td><td>Tables</td><td>$206,965.53</td><td>-$17,725.48</td></tr></tbody></table></div></div></details>
+<details class="query"><summary>Q4. Yearly orders, sales and profit</summary><div class="query-content"><h4>SQL</h4><pre><code>SELECT YEAR(o.order_date) AS order_year, COUNT(DISTINCT o.order_id) AS orders,
+       ROUND(SUM(oi.sales), 2) AS total_sales, ROUND(SUM(oi.profit), 2) AS total_profit
+FROM orders o
+JOIN order_items oi ON o.order_id = oi.order_id
+GROUP BY YEAR(o.order_date)
+ORDER BY order_year;</code></pre><h4>Output</h4><div class="table-wrap"><table><thead><tr><th>Year</th><th>Distinct orders</th><th>Total sales (USD)</th><th>Total profit (USD)</th></tr></thead><tbody><tr><td>2015</td><td>969</td><td>$484,247.50</td><td>$49,543.97</td></tr><tr><td>2016</td><td>1,038</td><td>$470,532.51</td><td>$61,618.60</td></tr><tr><td>2017</td><td>1,315</td><td>$609,205.60</td><td>$81,795.17</td></tr><tr><td>2018</td><td>1,687</td><td>$733,215.26</td><td>$93,439.27</td></tr></tbody></table></div></div></details>
+<details class="query"><summary>Q5. Five largest orders above the average order total</summary><div class="query-content"><h4>SQL</h4><pre><code>SELECT o.order_id, c.customer_name, ROUND(SUM(oi.sales), 2) AS order_total
+FROM orders o
+JOIN customers c ON o.customer_id = c.customer_id
+JOIN order_items oi ON o.order_id = oi.order_id
+GROUP BY o.order_id, c.customer_name
+HAVING SUM(oi.sales) &gt; (
+  SELECT AVG(order_total)
+  FROM (SELECT SUM(sales) AS order_total FROM order_items GROUP BY order_id) AS totals
+)
+ORDER BY order_total DESC
+LIMIT 5;</code></pre><h4>Output</h4><div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Order total (USD)</th></tr></thead><tbody><tr><td>CA-2015-145317</td><td>Sean Miller</td><td>$23,661.23</td></tr><tr><td>CA-2017-118689</td><td>Tamara Chand</td><td>$18,336.74</td></tr><tr><td>CA-2018-140151</td><td>Raymond Buch</td><td>$14,052.48</td></tr><tr><td>CA-2018-127180</td><td>Tom Ashbrook</td><td>$13,716.46</td></tr><tr><td>CA-2015-139892</td><td>Becky Martin</td><td>$10,539.90</td></tr></tbody></table></div></div></details>
+<details class="query"><summary>Q6. Sub-categories with an overall loss</summary><div class="query-content"><h4>SQL</h4><pre><code>SELECT sc.sub_category_name AS sub_category, ROUND(SUM(oi.sales), 2) AS total_sales,
+       ROUND(SUM(oi.profit), 2) AS total_profit
+FROM order_items oi
+JOIN products p ON oi.product_id = p.product_id
+JOIN sub_categories sc ON p.sub_category_id = sc.sub_category_id
+GROUP BY sc.sub_category_name
+HAVING SUM(oi.profit) &lt; 0
+ORDER BY total_profit;</code></pre><h4>Output</h4><div class="table-wrap"><table><thead><tr><th>Sub-category</th><th>Total sales (USD)</th><th>Total profit (USD)</th></tr></thead><tbody><tr><td>Tables</td><td>$206,965.53</td><td>-$17,725.48</td></tr><tr><td>Bookcases</td><td>$114,880.00</td><td>-$3,472.56</td></tr><tr><td>Supplies</td><td>$46,673.54</td><td>-$1,189.10</td></tr></tbody></table></div></div></details>
+<details class="query"><summary>Q7. Average profit by discount band</summary><div class="query-content"><h4>SQL</h4><pre><code>SELECT CASE WHEN discount = 0 THEN '1. No discount'
+            WHEN discount &lt;= 0.2 THEN '2. Up to 20%'
+            WHEN discount &lt;= 0.4 THEN '3. 21% to 40%'
+            ELSE '4. Above 40%' END AS discount_band,
+       COUNT(*) AS order_lines, ROUND(AVG(profit), 2) AS avg_profit,
+       ROUND(SUM(profit), 2) AS total_profit
+FROM order_items
+GROUP BY discount_band
+ORDER BY discount_band;</code></pre><h4>Output</h4><div class="table-wrap"><table><thead><tr><th>Discount band</th><th>Order lines</th><th>Average profit (USD)</th><th>Total profit (USD)</th></tr></thead><tbody><tr><td>No discount</td><td>4,798</td><td>$66.90</td><td>$320,987.60</td></tr><tr><td>Up to 20%</td><td>3,803</td><td>$26.50</td><td>$100,785.47</td></tr><tr><td>21% to 40%</td><td>460</td><td>-$77.86</td><td>-$35,817.47</td></tr><tr><td>Above 40%</td><td>933</td><td>-$106.71</td><td>-$99,558.59</td></tr></tbody></table></div></div></details>
+<details class="query"><summary>Q8. Return rate by category</summary><div class="query-content"><h4>SQL</h4><pre><code>SELECT sc.category_name AS category, COUNT(DISTINCT o.order_id) AS orders,
+       COUNT(DISTINCT r.order_id) AS returned_orders,
+       ROUND(100 * COUNT(DISTINCT r.order_id) / COUNT(DISTINCT o.order_id), 2) AS return_rate_pct
+FROM orders o
+JOIN order_items oi ON o.order_id = oi.order_id
+JOIN products p ON oi.product_id = p.product_id
+JOIN sub_categories sc ON p.sub_category_id = sc.sub_category_id
+LEFT JOIN order_returns r ON o.order_id = r.order_id
+GROUP BY sc.category_name
+ORDER BY return_rate_pct DESC;</code></pre><h4>Output</h4><div class="table-wrap"><table><thead><tr><th>Category</th><th>Orders</th><th>Returned orders</th><th>Return rate</th></tr></thead><tbody><tr><td>Technology</td><td>1,544</td><td>123</td><td>7.97%</td></tr><tr><td>Furniture</td><td>1,764</td><td>136</td><td>7.71%</td></tr><tr><td>Office Supplies</td><td>3,742</td><td>234</td><td>6.25%</td></tr></tbody></table></div></div></details>
+<details class="query"><summary>Q9. Top five states by profit and regional manager</summary><div class="query-content"><h4>SQL</h4><pre><code>SELECT s.state_name AS state, r.manager_name AS regional_manager,
+       ROUND(SUM(oi.sales), 2) AS total_sales, ROUND(SUM(oi.profit), 2) AS total_profit
+FROM order_items oi
+JOIN orders o ON oi.order_id = o.order_id
+JOIN locations l ON o.location_id = l.location_id
+JOIN states s ON l.state_name = s.state_name
+JOIN regions r ON s.region_name = r.region_name
+GROUP BY s.state_name, r.manager_name
+ORDER BY total_profit DESC
+LIMIT 5;</code></pre><h4>Output</h4><div class="table-wrap"><table><thead><tr><th>State</th><th>Regional manager</th><th>Total sales (USD)</th><th>Total profit (USD)</th></tr></thead><tbody><tr><td>California</td><td>Anna Andreadi</td><td>$457,687.63</td><td>$76,381.39</td></tr><tr><td>New York</td><td>Chuck Magee</td><td>$310,876.27</td><td>$74,038.55</td></tr><tr><td>Washington</td><td>Anna Andreadi</td><td>$138,641.27</td><td>$33,402.65</td></tr><tr><td>Michigan</td><td>Kelly Williams</td><td>$76,269.61</td><td>$24,463.19</td></tr><tr><td>Virginia</td><td>Cassandra Brandow</td><td>$70,636.72</td><td>$18,597.95</td></tr></tbody></table></div></div></details>
+  </section>
+</main>
+<footer class="footer">Retail Superstore Sales Analysis Project · Database page</footer>
+<script src="js/site.js"></script></body></html>

@@ -1,0 +1,16 @@
+RETAIL SUPERSTORE SALES ANALYSIS - GITHUB PAGES SITE
+
+This update provides the three FSD rubric pages in the docs/ folder:
+- index.html (Home)
+- database.html (Database)
+- analysis.html (Analysis)
+
+The site uses local static CSV files in docs/data/ so GitHub Pages does not need Express or MySQL. The original backend can remain in backend/ for local development.
+
+IMPORTANT BEFORE COMMITTING:
+1. Open docs/index.html and replace the bracketed team names, roll numbers, programme, batch and contributions.
+2. The published website is served from the docs/ folder on the main branch.
+3. Keep the docs/er_diagram.png file; database.html uses it.
+4. Chart.js is loaded from jsdelivr CDN.
+
+Enable GitHub Pages: Repository Settings > Pages > Deploy from a branch > main > /docs > Save.
