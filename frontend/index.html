@@ -7,222 +7,519 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <meta name="description"
-        content="Retail Superstore Sales Analysis integrated DBMS, EDA and Full Stack Development project.">
+        content="Retail Superstore Sales Analysis integrated DBMS and EDA project dashboard.">
 
     <title>Home | Retail Superstore Sales Analysis</title>
 
-    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="./css/style.css">
 </head>
 
 <body>
 
-    <!-- Navigation Bar -->
+    <!-- Navigation -->
     <header class="site-header">
+
         <div class="header-inner">
 
             <a class="brand" href="index.html">
+
                 <span class="brand-mark">RS</span>
 
                 <span>
                     <strong>Retail Superstore</strong>
                     <small>Sales Analysis Project</small>
                 </span>
+
             </a>
 
-            <div class="nav-wrap">
+            <nav class="site-nav" aria-label="Main navigation">
 
-                <nav class="site-nav" aria-label="Main navigation">
-                    <a class="active" href="index.html">Home</a>
-                    <a href="database.html">Database</a>
-                    <a href="analysis.html">Analysis</a>
-                </nav>
+                <a class="active" href="index.html">Home</a>
 
-                <button class="theme-button" id="themeButton" type="button">
-                    🌙 Dark Mode
-                </button>
+                <a href="database.html">Database</a>
 
-            </div>
+                <a href="analysis.html">Analysis</a>
+
+            </nav>
+
         </div>
+
     </header>
 
 
-    <main>
+    <main class="dashboard-main">
 
-        <!-- Introduction -->
-        <section class="hero">
+        <!-- Dashboard Header -->
+        <header class="topbar">
 
-            <span class="eyebrow">
-                Integrated Semester Project · DBMS · EDA · FSD
-            </span>
+            <div>
 
-            <h1>Retail Superstore Sales Analysis Project</h1>
+                <small class="welcome">BUSINESS OVERVIEW</small>
 
-            <p>
-                This project studies a retail superstore dataset to understand
-                sales, profit, customer orders, product categories and regional
-                performance. It combines a relational database with exploratory
-                data analysis and an interactive website that presents the
-                results in one place.
-            </p>
-
-            <div class="hero-actions">
-                <a href="database.html">Explore Database</a>
-
-                <a href="analysis.html" class="secondary">
-                    View Sales Analysis
-                </a>
-            </div>
-
-        </section>
-
-
-        <!-- Problem Statement -->
-        <section class="section">
-
-            <div class="section-heading">
-                <h2>Problem Statement</h2>
-                <p>Why this project was developed</p>
-            </div>
-
-            <div class="panel">
+                <h1>Retail Sales Dashboard</h1>
 
                 <p>
-                    A retail business records a large number of order lines
-                    across customers, products, categories, dates and regions.
-                    Without organized data and proper analysis, it becomes
-                    difficult to identify revenue patterns, profitable
-                    products, regional performance and the effect of returns.
-
-                    This project organizes sales records in a relational
-                    database and analyses the data to present useful
-                    business findings through an accessible website.
+                    Monitor sales, profit, orders and regional performance
                 </p>
 
             </div>
 
-        </section>
 
+            <div class="top-actions">
 
-        <!-- Project Overview -->
-        <section class="section">
+                <div class="clock">
+                    <h3 id="currentTime">--:--:--</h3>
+                    <small id="currentDate">Loading date...</small>
+                </div>
 
-            <div class="section-heading">
-                <h2>Project Overview</h2>
-                <p>Key information from the source dataset</p>
+                <button id="themeButton" class="theme-button" type="button">
+                    🌙 Dark Mode
+                </button>
+
+                <span class="status" id="connectionStatus">
+                    Loading sample data...
+                </span>
+
             </div>
 
-            <div class="metric-grid">
+        </header>
 
-                <div class="metric">
-                    <span>Order-line Records</span>
-                    <strong>9,994</strong>
+
+        <!-- Business Overview -->
+        <section class="dashboard-section" id="overview">
+
+            <div class="section-title">
+
+                <div>
+                    <h2>Business Overview</h2>
+
+                    <p>
+                        Key business performance indicators
+                    </p>
                 </div>
 
-                <div class="metric">
-                    <span>Distinct Orders</span>
-                    <strong>5,009</strong>
-                </div>
+                <span class="currency-note">
+                    Currency: USD
+                </span>
 
-                <div class="metric">
-                    <span>Distinct Customers</span>
-                    <strong>793</strong>
-                </div>
+            </div>
 
-                <div class="metric">
+
+            <div class="summary-cards">
+
+                <article class="summary-card">
                     <span>Total Sales</span>
-                    <strong>$2.30M</strong>
-                </div>
+                    <h2 id="totalSales">Loading...</h2>
+                    <small>Overall sales revenue</small>
+                </article>
+
+                <article class="summary-card">
+                    <span>Total Profit</span>
+                    <h2 id="totalProfit">Loading...</h2>
+                    <small>Overall business profit</small>
+                </article>
+
+                <article class="summary-card">
+                    <span>Total Orders</span>
+                    <h2 id="totalOrders">Loading...</h2>
+                    <small>Distinct orders</small>
+                </article>
+
+                <article class="summary-card">
+                    <span>Total Customers</span>
+                    <h2 id="totalCustomers">Loading...</h2>
+                    <small>Distinct customers</small>
+                </article>
 
             </div>
 
         </section>
 
 
-        <!-- Website Pages -->
-        <section class="section">
+        <!-- Filters -->
+        <section class="filter-box" id="filters">
+
+            <div class="filter-heading">
+
+                <h2>Filter Sales Data</h2>
+
+                <p>
+                    Select options to update the summary, charts and order records
+                </p>
+
+            </div>
+
+
+            <div class="filter-row">
+
+                <div class="filter-item">
+
+                    <label for="yearFilter">Select Year</label>
+
+                    <select id="yearFilter">
+                        <option value="All">All Years</option>
+                        <option value="2015">2015</option>
+                        <option value="2016">2016</option>
+                        <option value="2017">2017</option>
+                        <option value="2018">2018</option>
+                    </select>
+
+                </div>
+
+
+                <div class="filter-item">
+
+                    <label for="categoryFilter">Select Category</label>
+
+                    <select id="categoryFilter">
+                        <option value="All">All Categories</option>
+                        <option value="Furniture">Furniture</option>
+                        <option value="Office Supplies">Office Supplies</option>
+                        <option value="Technology">Technology</option>
+                    </select>
+
+                </div>
+
+
+                <div class="filter-item">
+
+                    <label for="regionFilter">Select Region</label>
+
+                    <select id="regionFilter">
+                        <option value="All">All Regions</option>
+                        <option value="West">West</option>
+                        <option value="East">East</option>
+                        <option value="Central">Central</option>
+                        <option value="South">South</option>
+                    </select>
+
+                </div>
+
+
+                <button class="action-button" id="applyFilters" type="button">
+                    Apply Filters
+                </button>
+
+                <button class="action-button secondary-button"
+                    id="resetFilters" type="button">
+                    Reset
+                </button>
+
+            </div>
+
+            <p class="data-status" id="dataStatus" role="status">
+                Loading project CSV files...
+            </p>
+
+        </section>
+
+
+        <!-- Sales Analysis -->
+        <section class="dashboard-section" id="sales">
+
+            <div class="section-title">
+
+                <div>
+                    <h2>Sales Analysis</h2>
+                    <p>Understand sales and business trends</p>
+                </div>
+
+            </div>
+
+
+            <div class="main-grid">
+
+                <!-- Yearly Sales -->
+                <article class="chart-card large-chart">
+
+                    <h3>Yearly Sales Performance</h3>
+
+                    <p>Sales comparison from 2015 to 2018</p>
+
+                    <div class="chart-area">
+                        <canvas id="yearlyChart"
+                            aria-label="Yearly sales performance chart">
+                        </canvas>
+                    </div>
+
+                    <p class="chart-insight" id="yearlyInsight">
+                        Loading insight...
+                    </p>
+
+                </article>
+
+
+                <!-- Business Highlights -->
+                <aside class="insights-card" id="insights">
+
+                    <h3>Business Highlights</h3>
+
+
+                    <div class="insight-item">
+
+                        <small>Top Sales Category</small>
+
+                        <h2 id="topCategory">Loading...</h2>
+
+                        <p id="categoryInsight">
+                            Highest revenue category
+                        </p>
+
+                    </div>
+
+
+                    <div class="insight-item">
+
+                        <small>Top Sales Region</small>
+
+                        <h2 id="topRegion">Loading...</h2>
+
+                        <p id="regionInsight">
+                            Highest regional revenue
+                        </p>
+
+                    </div>
+
+
+                    <div class="insight-item">
+
+                        <small>Best Sales Year</small>
+
+                        <h2 id="bestYear">Loading...</h2>
+
+                        <p id="bestYearInsight">
+                            Year with highest revenue
+                        </p>
+
+                    </div>
+
+                </aside>
+
+            </div>
+
+
+            <!-- Four Additional Charts -->
+            <div class="chart-grid">
+
+
+                <article class="chart-card">
+
+                    <h3>Sales by Category</h3>
+
+                    <div class="chart-area">
+                        <canvas id="categoryChart"
+                            aria-label="Sales by category chart">
+                        </canvas>
+                    </div>
+
+                    <p class="chart-insight" id="categoryChartInsight">
+                        Loading insight...
+                    </p>
+
+                </article>
+
+
+                <article class="chart-card">
+
+                    <h3>Sales by Region</h3>
+
+                    <div class="chart-area">
+                        <canvas id="regionChart"
+                            aria-label="Sales by region chart">
+                        </canvas>
+                    </div>
+
+                    <p class="chart-insight" id="regionChartInsight">
+                        Loading insight...
+                    </p>
+
+                </article>
+
+
+                <article class="chart-card">
+
+                    <h3>Profit by Category</h3>
+
+                    <div class="chart-area">
+                        <canvas id="profitChart"
+                            aria-label="Profit by category chart">
+                        </canvas>
+                    </div>
+
+                    <p class="chart-insight" id="profitInsight">
+                        Loading insight...
+                    </p>
+
+                </article>
+
+
+                <article class="chart-card">
+
+                    <h3>Return Rate by Category</h3>
+
+                    <div class="chart-area">
+                        <canvas id="returnChart"
+                            aria-label="Return rate by category chart">
+                        </canvas>
+                    </div>
+
+                    <p class="chart-insight" id="returnInsight">
+                        Loading insight...
+                    </p>
+
+                </article>
+
+
+            </div>
+
+        </section>
+
+
+        <!-- Order Details -->
+        <section class="orders-section" id="orders">
+
+            <div class="section-title">
+
+                <div>
+                    <h2>Order Details</h2>
+
+                    <p>
+                        Search and view sales records from the project dataset
+                    </p>
+                </div>
+
+            </div>
+
+
+            <div class="orders-toolbar">
+
+                <input
+                    type="search"
+                    id="orderSearch"
+                    placeholder="Search order, customer, product or category..."
+                >
+
+                <button class="action-button"
+                    id="searchOrders" type="button">
+                    Search
+                </button>
+
+                <button class="action-button export-button"
+                    id="exportOrders" type="button">
+                    Download CSV
+                </button>
+
+            </div>
+
+
+            <div class="table-container">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Customer</th>
+                            <th>Order Date</th>
+                            <th>Category</th>
+                            <th>Product</th>
+                            <th>Quantity</th>
+                            <th>Sales (USD)</th>
+                            <th>Profit (USD)</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="ordersTable">
+
+                        <tr>
+                            <td colspan="8">
+                                Loading order records...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+
+            <p class="table-message" id="ordersMessage">
+                Loading order records...
+            </p>
+
+        </section>
+
+
+        <!-- About Project -->
+        <section class="content-panel" id="about">
 
             <div class="section-heading">
-                <h2>Explore the Website</h2>
-                <p>The three main project pages</p>
-            </div>
 
-            <div class="grid">
+                <h2>About This Project</h2>
 
-                <article class="card">
-                    <h3>Home</h3>
-
-                    <p>
-                        Introduction to the project, problem statement,
-                        team information and website navigation.
-                    </p>
-                </article>
-
-
-                <article class="card">
-                    <h3>Database</h3>
-
-                    <p>
-                        ER diagram, relational schema, database tables,
-                        primary and foreign keys, sample records and
-                        SQL queries with their outputs.
-                    </p>
-                </article>
-
-
-                <article class="card">
-                    <h3>Analysis</h3>
-
-                    <p>
-                        Dataset description, interactive sales charts,
-                        filters, order search and key business findings.
-                    </p>
-                </article>
+                <p>
+                    Integrated DBMS, EDA and Full Stack Development project
+                </p>
 
             </div>
+
+            <p>
+                Retail Superstore Sales Analysis studies sales, profit,
+                orders, products, customers and regional performance.
+                The project organizes the source records in a normalized
+                MySQL database and uses exploratory data analysis to
+                identify sales patterns and business findings.
+            </p>
+
+            <p>
+                <strong>Problem statement:</strong>
+                Large volumes of retail order records make it difficult
+                to understand revenue patterns, profitable products,
+                regional performance and returned orders. This project
+                structures the records and summarizes them in a clear,
+                accessible website.
+            </p>
+
+            <p>
+                <strong>Technologies:</strong>
+                HTML, CSS, JavaScript, Chart.js, MySQL, Node.js and Express.
+                The GitHub Pages version reads static project CSV files;
+                the original backend remains available for local development.
+            </p>
 
         </section>
 
 
         <!-- Project Team -->
-        <section class="section" id="team">
+        <section class="content-panel" id="team">
 
             <div class="section-heading">
+
                 <h2>Project Team</h2>
 
                 <p>
-                    Team members and their individual contributions
+                    Team members and their contributions
                 </p>
+
             </div>
 
 
-            <div class="grid two">
+            <div class="team-grid">
 
 
-                <!-- Team Member 1 -->
-                <article class="card member-card">
+                <!-- Member 1 -->
+                <article class="team-card">
 
-                    <h3>Team Member 1</h3>
+                    <h3>Tanmay Khandelwal</h3>
 
-                    <div class="member-line">
-                        <strong>Name:</strong>
-                        [Tanmay Khandelwal]
-                    </div>
+                    <p><strong>Roll Number:</strong> SCFU125079</p>
 
-                    <div class="member-line">
-                        <strong>Roll Number:</strong>
-                        [SCFU125079]
-                    </div>
-
-                    <div class="member-line">
-                        <strong>Programme:</strong>
-                        [CSE]
-                    </div>
-
+                    <p><strong>Programme:</strong> CSE</p>
 
                     <h4>Contribution</h4>
 
                     <ul>
-
                         <li>
                             Designed and developed the main website using HTML and CSS.
                         </li>
@@ -232,7 +529,7 @@
                         </li>
 
                         <li>
-                            Implemented JavaScript features, including sales
+                            Implemented JavaScript features including sales
                             filters, search, CSV export and dark mode.
                         </li>
 
@@ -249,37 +546,23 @@
                         <li>
                             Managed GitHub repository setup and website deployment.
                         </li>
-
                     </ul>
 
                 </article>
 
 
-                <!-- Team Member 2 -->
-                <article class="card member-card">
+                <!-- Member 2 -->
+                <article class="team-card">
 
-                    <h3>Team Member 2</h3>
+                    <h3>Vedant Waychal</h3>
 
-                    <div class="member-line">
-                        <strong>Name:</strong>
-                        [Vedant Waychal]
-                    </div>
+                    <p><strong>Roll Number:</strong> SCFU125081</p>
 
-                    <div class="member-line">
-                        <strong>Roll Number:</strong>
-                        [SCFU125081]
-                    </div>
-
-                    <div class="member-line">
-                        <strong>Programme:</strong>
-                        [CSE]
-                    </div>
-
+                    <p><strong>Programme:</strong> CSE</p>
 
                     <h4>Contribution</h4>
 
                     <ul>
-
                         <li>
                             Collected, organized and prepared the retail sales dataset.
                         </li>
@@ -303,33 +586,29 @@
                             Contributed to project documentation, website
                             testing and screenshots.
                         </li>
-
                     </ul>
 
                 </article>
 
+
             </div>
 
-
-            <p class="filter-note">
-                <strong>Batch:</strong> [Enter your batch]
+            <p class="batch-note">
+                <strong>Batch:</strong> B-1
             </p>
 
         </section>
 
 
         <!-- Dataset Note -->
-        <section class="section">
+        <section class="content-panel">
 
-            <div class="callout">
-
+            <p>
                 <strong>Dataset Note:</strong>
-
                 The Sample Superstore dataset contains fictional sample
                 retail data. All monetary values in this project are
                 displayed in USD.
-
-            </div>
+            </p>
 
         </section>
 
@@ -339,15 +618,20 @@
     <!-- Footer -->
     <footer class="footer">
 
-        Retail Superstore Sales Analysis Project |
-        Academic Integrated Project
+        Retail Superstore Sales Analysis Project
+        · Academic Integrated Project
 
     </footer>
 
 
-    <!-- JavaScript -->
-    <script src="js/site.js"></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- Shared clock and theme functionality -->
+    <script src="./js/site.js"></script>
+
+    <!-- Dashboard data, filters, charts and orders -->
+    <script src="./js/analysis.js"></script>
 
 </body>
-
 </html>

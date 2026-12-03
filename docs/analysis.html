@@ -1,71 +1,95 @@
 <!DOCTYPE html>
-<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>Analysis | Retail Superstore Sales Analysis</title><link rel="stylesheet" href="css/style.css"></head><body>
-<header class="site-header">
-  <div class="header-inner">
-    <a class="brand" href="index.html"><span class="brand-mark">RS</span><span><strong>Retail Superstore</strong><small>Sales Analysis Project</small></span></a>
-    <div class="nav-wrap">
-      <nav class="site-nav" aria-label="Main navigation">
-        <a class="" href="index.html">Home</a>
-        <a class="" href="database.html">Database</a>
-        <a class="active" href="analysis.html">Analysis</a>
-      </nav>
-      <button class="theme-button" id="themeButton" type="button">🌙 Dark Mode</button>
-    </div>
-  </div>
-</header>
-<main>
-  <h1 class="page-title">Exploratory Data Analysis</h1>
-  <p class="page-intro">Explore sales, profit, customers, regions and returned orders using interactive charts and filters.</p>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="description" content="Retail Superstore Sales Analysis integrated semester project."><title>Analysis | Retail Superstore Sales Analysis</title><link rel="stylesheet" href="./css/style.css"></head>
+<body><div class="layout">
+<aside class="sidebar">
+  <a class="brand" href="index.html">
+    <span class="logo">RS</span>
+    <span><strong>Retail Sales</strong><small>Analytics System</small></span>
+  </a>
+  <p class="menu-title">MAIN MENU</p>
+  <nav aria-label="Project navigation">
+    <a href="index.html#overview" class="">▦ Dashboard</a>
+    <a href="index.html#filters">⚙ Filters</a>
+    <a href="index.html#sales">▤ Sales Analysis</a>
+    <a href="index.html#orders">▤ Order Details</a>
+    <a href="index.html#insights">◈ Business Insights</a>
+    <a href="database.html" class="">▣ Database</a>
+    <a href="analysis.html" class="active">▥ Analysis Page</a>
+    <a href="index.html#about">ⓘ About Project</a>
+    <a href="index.html#team">♙ Project Team</a>
+  </nav>
+  <div class="sidebar-footer"><p>Academic Project</p><small>DBMS · EDA · FSD I</small></div>
+</aside>
+<div class="main"><header class="topbar"><div><small class="welcome">INTEGRATED SEMESTER PROJECT</small><h1>Retail Sales Analysis</h1><p>Tableau Sample Superstore · Database and exploratory analysis</p></div><div class="top-actions"><div class="clock"><h3 id="currentTime">--:--:--</h3><small id="currentDate">Loading date...</small></div><button id="themeButton" class="theme-button" type="button">🌙 Dark Mode</button><span class="status" id="connectionStatus">Project pages ready</span></div></header><main class="container">
+    <header class="topbar">
+      <div><small class="welcome">BUSINESS OVERVIEW</small><h1>Retail Sales Dashboard</h1><p>Monitor sales, profit, orders and regional performance</p></div>
+      <div class="top-actions">
+        <div class="clock"><h3 id="currentTime">--:--:--</h3><small id="currentDate">Loading date...</small></div>
+        <button id="themeButton" class="theme-button" type="button">🌙 Dark Mode</button>
+        <span class="status" id="connectionStatus">Loading sample data...</span>
+      </div>
+    </header>
 
-  <section class="section" aria-labelledby="dataset-title">
-    <div class="section-heading"><h2 id="dataset-title">Dataset Description</h2><p>Source files used for the analysis</p></div>
-    <div class="grid two">
-      <article class="card"><h3>Orders dataset</h3><p><strong>9,994 rows × 21 columns.</strong> Contains order, customer, shipping, location, product, sales, quantity, discount and profit details. Date range: 3 January 2015 to 30 December 2018.</p></article>
-      <article class="card"><h3>Supporting datasets</h3><p><strong>People:</strong> 4 rows × 2 columns (regional manager information). <strong>Returns:</strong> 800 source rows × 2 columns; repeated order IDs were removed for return analysis, leaving 296 distinct returned orders.</p></article>
-    </div>
-    <p class="filter-note">Source: Tableau Sample Superstore public sample data; this project uses a CSV copy from <a href="https://github.com/leonism/sample-superstore" target="_blank" rel="noopener">leonism/sample-superstore</a>. The sample business and records are fictional. Values are displayed in USD.</p>
-  </section>
+    
+        <section class="dataset-panel" aria-labelledby="dataset-title">
+          <div class="section-heading"><h2 id="dataset-title">Dataset Description</h2><p>Source and coverage of the records used in this analysis</p></div>
+          <div class="dataset-grid">
+            <article class="info-card"><h3>Orders</h3><p><strong>9,994 rows × 21 columns</strong></p><p>Order, customer, shipping, location, product, sales, quantity, discount and profit details. Date range: 3 January 2015 to 30 December 2018.</p></article>
+            <article class="info-card"><h3>Supporting files</h3><p><strong>People:</strong> 4 rows × 2 columns.</p><p><strong>Returns:</strong> 800 source rows × 2 columns; 296 distinct returned order IDs after duplicate IDs are treated once.</p></article>
+          </div>
+          <p class="source-note">Source: Tableau Sample Superstore public sample data, CSV copy from <a href="https://github.com/leonism/sample-superstore" target="_blank" rel="noopener">leonism/sample-superstore</a>. The sample business and records are fictional. Monetary values are displayed in USD.</p>
+        </section>
 
-  <section class="section" aria-labelledby="summary-title">
-    <div class="section-heading"><h2 id="summary-title">Business Summary</h2><p>The values below update when filters are applied.</p></div>
-    <div class="metric-grid">
-      <div class="metric"><span>Total sales</span><strong id="totalSales">Loading…</strong></div>
-      <div class="metric"><span>Total profit</span><strong id="totalProfit">Loading…</strong></div>
-      <div class="metric"><span>Distinct orders</span><strong id="totalOrders">Loading…</strong></div>
-      <div class="metric"><span>Distinct customers</span><strong id="totalCustomers">Loading…</strong></div>
-    </div>
-  </section>
+    <section class="dashboard-section" id="overview">
+      <div class="section-title"><div><h2>Business Overview</h2><p>Key business performance indicators</p></div><span class="currency-note">Currency: USD</span></div>
+      <div class="summary-cards">
+        <article class="summary-card"><span>Total Sales</span><h2 id="totalSales">Loading...</h2><small>Overall sales revenue</small></article>
+        <article class="summary-card"><span>Total Profit</span><h2 id="totalProfit">Loading...</h2><small>Overall business profit</small></article>
+        <article class="summary-card"><span>Total Orders</span><h2 id="totalOrders">Loading...</h2><small>Distinct orders</small></article>
+        <article class="summary-card"><span>Total Customers</span><h2 id="totalCustomers">Loading...</h2><small>Distinct customers</small></article>
+      </div>
+    </section>
 
-  <section class="section" aria-labelledby="filter-title">
-    <div class="section-heading"><h2 id="filter-title">Filter the dataset</h2><p>Choose a year, product category or region to update the summary and charts.</p></div>
-    <div class="filters">
-      <div class="filter-field"><label for="yearFilter">Order year</label><select id="yearFilter"><option value="All">All years</option><option>2015</option><option>2016</option><option>2017</option><option>2018</option></select></div>
-      <div class="filter-field"><label for="categoryFilter">Category</label><select id="categoryFilter"><option value="All">All categories</option><option>Furniture</option><option>Office Supplies</option><option>Technology</option></select></div>
-      <div class="filter-field"><label for="regionFilter">Region</label><select id="regionFilter"><option value="All">All regions</option><option>West</option><option>East</option><option>Central</option><option>South</option></select></div>
-      <button class="button" id="applyFilters" type="button">Apply filters</button><button class="button" id="resetFilters" type="button">Reset</button>
-    </div>
-    <p class="filter-note" id="dataStatus" role="status">Loading the project CSV files…</p>
-  </section>
+    <section class="filter-box" id="filters">
+      <div class="filter-heading"><h2>Filter Sales Data</h2><p>Select options to update the summary, charts and order records</p></div>
+      <div class="filter-row">
+        <div class="filter-item"><label for="yearFilter">Select Year</label><select id="yearFilter"><option value="All">All Years</option><option value="2015">2015</option><option value="2016">2016</option><option value="2017">2017</option><option value="2018">2018</option></select></div>
+        <div class="filter-item"><label for="categoryFilter">Select Category</label><select id="categoryFilter"><option value="All">All Categories</option><option value="Furniture">Furniture</option><option value="Office Supplies">Office Supplies</option><option value="Technology">Technology</option></select></div>
+        <div class="filter-item"><label for="regionFilter">Select Region</label><select id="regionFilter"><option value="All">All Regions</option><option value="West">West</option><option value="East">East</option><option value="Central">Central</option><option value="South">South</option></select></div>
+        <button class="action-button" id="applyFilters" type="button">Apply Filters</button>
+        <button class="action-button secondary-button" id="resetFilters" type="button">Reset</button>
+      </div>
+      <p class="data-status" id="dataStatus" role="status">Loading project CSV files...</p>
+    </section>
 
-  <section class="section" aria-labelledby="charts-title">
-    <div class="section-heading"><h2 id="charts-title">Sales and Performance Charts</h2><p>Each chart includes a written insight based on the displayed data.</p></div>
-    <div class="chart-grid">
-      <article class="chart-card"><h3>Yearly Sales Performance</h3><p class="chart-subtitle">Sales by order year (USD)</p><div class="chart-box"><canvas id="yearlyChart" role="img" aria-label="Line chart of yearly sales"></canvas></div><p class="insight" id="yearlyInsight">Loading insight…</p></article>
-      <article class="chart-card"><h3>Sales by Category</h3><p class="chart-subtitle">Total sales by product category (USD)</p><div class="chart-box"><canvas id="categoryChart" role="img" aria-label="Bar chart of sales by category"></canvas></div><p class="insight" id="categoryInsight">Loading insight…</p></article>
-      <article class="chart-card"><h3>Sales by Region</h3><p class="chart-subtitle">Total sales by US region (USD)</p><div class="chart-box"><canvas id="regionChart" role="img" aria-label="Bar chart of sales by region"></canvas></div><p class="insight" id="regionInsight">Loading insight…</p></article>
-      <article class="chart-card"><h3>Profit by Category</h3><p class="chart-subtitle">Total profit by product category (USD)</p><div class="chart-box"><canvas id="profitChart" role="img" aria-label="Bar chart of profit by category"></canvas></div><p class="insight" id="profitInsight">Loading insight…</p></article>
-      <article class="chart-card"><h3>Return Rate by Category</h3><p class="chart-subtitle">Share of distinct orders returned (%)</p><div class="chart-box"><canvas id="returnChart" role="img" aria-label="Bar chart of return rate by category"></canvas></div><p class="insight" id="returnInsight">Loading insight…</p></article>
-      <article class="chart-card"><h3>Key Findings</h3><p class="chart-subtitle">Overall observations from the full dataset</p><ul id="keyFindings"><li>Loading findings…</li></ul></article>
-    </div>
-  </section>
+    <section class="dashboard-section" id="sales">
+      <div class="section-title"><div><h2>Sales Analysis</h2><p>Understand sales and business trends</p></div></div>
+      <div class="main-grid">
+        <article class="chart-card large-chart"><h3>Yearly Sales Performance</h3><p>Sales comparison from 2015 to 2018</p><div class="chart-area"><canvas id="yearlyChart" aria-label="Yearly sales performance chart"></canvas></div><p class="chart-insight" id="yearlyInsight">Loading insight...</p></article>
+        <aside class="insights-card" id="insights"><h3>Business Highlights</h3>
+          <div class="insight-item"><small>Top Sales Category</small><h2 id="topCategory">Loading...</h2><p id="categoryInsight">Highest revenue category</p></div>
+          <div class="insight-item"><small>Top Sales Region</small><h2 id="topRegion">Loading...</h2><p id="regionInsight">Highest regional revenue</p></div>
+          <div class="insight-item"><small>Best Sales Year</small><h2 id="bestYear">Loading...</h2><p id="bestYearInsight">Year with highest revenue</p></div>
+        </aside>
+      </div>
 
-  <section class="section" aria-labelledby="orders-title">
-    <div class="section-heading"><h2 id="orders-title">Order Details</h2><p>Search the project dataset and download the matching displayed records as a CSV file.</p></div>
-    <div class="order-tools"><input class="search-input" id="orderSearch" type="search" placeholder="Search order ID, customer, product or category"><button class="button" id="searchOrders" type="button">Search</button><button class="button" id="exportOrders" type="button">Download CSV</button></div>
-    <div class="table-wrap"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Order Date</th><th>Category</th><th>Product</th><th>Quantity</th><th>Sales (USD)</th><th>Profit (USD)</th></tr></thead><tbody id="ordersTable"><tr><td colspan="8">Loading order records…</td></tr></tbody></table></div>
-    <p class="status-text" id="ordersMessage">Loading order records…</p>
-  </section>
-</main>
-<footer class="footer">Retail Superstore Sales Analysis Project · Analysis page</footer>
-<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<script src="js/site.js"></script><script src="js/analysis.js"></script></body></html>
+      <div class="chart-grid">
+        <article class="chart-card"><h3>Sales by Category</h3><div class="chart-area"><canvas id="categoryChart" aria-label="Sales by category chart"></canvas></div><p class="chart-insight" id="categoryChartInsight">Loading insight...</p></article>
+        <article class="chart-card"><h3>Sales by Region</h3><div class="chart-area"><canvas id="regionChart" aria-label="Sales by region chart"></canvas></div><p class="chart-insight" id="regionChartInsight">Loading insight...</p></article>
+        <article class="chart-card"><h3>Profit by Category</h3><div class="chart-area"><canvas id="profitChart" aria-label="Profit by category chart"></canvas></div><p class="chart-insight" id="profitInsight">Loading insight...</p></article>
+        <article class="chart-card"><h3>Return Rate by Category</h3><div class="chart-area"><canvas id="returnChart" aria-label="Return rate by category chart"></canvas></div><p class="chart-insight" id="returnInsight">Loading insight...</p></article>
+      </div>
+    </section>
+
+    <section class="orders-section" id="orders">
+      <div class="section-title"><div><h2>Order Details</h2><p>Search and view sales records from the project dataset</p></div></div>
+      <div class="orders-toolbar"><input type="search" id="orderSearch" placeholder="Search order, customer, product or category..."><button class="action-button" id="searchOrders" type="button">Search</button><button class="action-button export-button" id="exportOrders" type="button">Download CSV</button></div>
+      <div class="table-container"><table><thead><tr><th>Order ID</th><th>Customer</th><th>Order Date</th><th>Category</th><th>Product</th><th>Quantity</th><th>Sales (USD)</th><th>Profit (USD)</th></tr></thead><tbody id="ordersTable"><tr><td colspan="8">Loading order records...</td></tr></tbody></table></div>
+      <p class="table-message" id="ordersMessage">Loading order records...</p>
+    </section>
+
+    
+    <section class="content-panel" id="findings"><div class="section-heading"><h2>Key Findings</h2><p>Observations calculated from the full dataset</p></div><ul id="keyFindings" class="findings-list"><li>Loading findings...</li></ul></section>
+    <section class="content-panel"><div class="section-heading"><h2>Analysis Notes</h2><p>How to interpret the dashboard</p></div><p>Sales totals are calculated from order lines. The total order and customer cards use distinct Order IDs and Customer IDs. Return rate is calculated using distinct returned order IDs. Filters recalculate the metrics and charts using the selected year, category and region.</p></section>
+  </main><footer class="footer">Retail Superstore Sales Analysis Project | Academic Integrated Project</footer></div></div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script><script src="./js/site.js"></script><script src="./js/analysis.js"></script></body></html>
