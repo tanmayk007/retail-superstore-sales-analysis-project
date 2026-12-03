@@ -1,0 +1,375 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Retail Sales Dashboard</title>
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<div class="layout">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <div class="brand">
+            <div class="logo">RS</div>
+
+            <div>
+                <h2>Retail Sales</h2>
+                <small>Analytics System</small>
+            </div>
+        </div>
+
+        <p class="menu-title">MAIN MENU</p>
+
+        <nav>
+            <a href="#overview" class="active">▦ Dashboard</a>
+            <a href="#filters">⚙ Filters</a>
+            <a href="#sales">▤ Sales Analysis</a>
+            <a href="#orders">▤ Order Details</a>
+            <a href="#insights">◈ Business Insights</a>
+            <a href="#about">ⓘ About Project</a>
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Academic Project</p>
+            <small>Retail Sales Analysis</small>
+        </div>
+
+    </aside>
+
+
+    <!-- Main Content -->
+    <div class="main">
+
+        <!-- Header -->
+        <header class="topbar">
+
+            <div>
+                <small class="welcome">BUSINESS OVERVIEW</small>
+                <h1>Retail Sales Dashboard</h1>
+                <p>Monitor your business performance</p>
+            </div>
+
+            <div class="top-actions">
+
+                <div class="clock">
+                    <h3 id="currentTime">--:--:--</h3>
+                    <small id="currentDate">Loading...</small>
+                </div>
+
+                <button id="themeButton">🌙 Dark Mode</button>
+
+                <span class="status" id="connectionStatus">
+                    Connecting...
+                </span>
+
+            </div>
+
+        </header>
+
+
+        <main class="container">
+
+            <!-- Overview -->
+            <section id="overview">
+
+                <div class="section-title">
+
+                    <div>
+                        <h2>Business Overview</h2>
+                        <p>Key business performance indicators</p>
+                    </div>
+
+                    <span class="currency-note">Currency: USD</span>
+
+                </div>
+
+
+                <div class="summary-cards">
+
+                    <div class="card">
+                        <span>Total Sales</span>
+                        <h2 id="totalSales">Loading...</h2>
+                        <small>Overall sales revenue</small>
+                    </div>
+
+                    <div class="card">
+                        <span>Total Profit</span>
+                        <h2 id="totalProfit">Loading...</h2>
+                        <small>Overall business profit</small>
+                    </div>
+
+                    <div class="card">
+                        <span>Total Orders</span>
+                        <h2 id="totalOrders">Loading...</h2>
+                        <small>Unique orders</small>
+                    </div>
+
+                    <div class="card">
+                        <span>Total Customers</span>
+                        <h2 id="totalCustomers">Loading...</h2>
+                        <small>Unique customers</small>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Filters -->
+            <section class="filter-box" id="filters">
+
+                <div class="filter-heading">
+                    <h2>Filter Sales Data</h2>
+                    <p>Select options to analyze business performance</p>
+                </div>
+
+                <div class="filter-row">
+
+                    <div class="filter-item">
+                        <label for="yearFilter">Select Year</label>
+
+                        <select id="yearFilter">
+                            <option value="All">All Years</option>
+                            <option value="2015">2015</option>
+                            <option value="2016">2016</option>
+                            <option value="2017">2017</option>
+                            <option value="2018">2018</option>
+                        </select>
+                    </div>
+
+
+                    <div class="filter-item">
+                        <label for="categoryFilter">Select Category</label>
+
+                        <select id="categoryFilter">
+                            <option value="All">All Categories</option>
+                            <option value="Furniture">Furniture</option>
+                            <option value="Office Supplies">Office Supplies</option>
+                            <option value="Technology">Technology</option>
+                        </select>
+                    </div>
+
+
+                    <div class="filter-item">
+                        <label for="regionFilter">Select Region</label>
+
+                        <select id="regionFilter">
+                            <option value="All">All Regions</option>
+                            <option value="West">West</option>
+                            <option value="East">East</option>
+                            <option value="Central">Central</option>
+                            <option value="South">South</option>
+                        </select>
+                    </div>
+
+                    <button id="applyFilters">Apply Filters</button>
+                    <button id="resetFilters">Reset</button>
+
+                </div>
+
+            </section>
+
+
+            <!-- Sales Analysis -->
+            <section id="sales">
+
+                <div class="section-title">
+                    <div>
+                        <h2>Sales Analysis</h2>
+                        <p>Understand sales and business trends</p>
+                    </div>
+                </div>
+
+
+                <div class="main-grid">
+
+                    <div class="chart-card large-chart">
+                        <h3>Yearly Sales Performance</h3>
+                        <p>Sales comparison from 2015 to 2018</p>
+
+                        <div class="chart-area">
+                            <canvas id="yearlyChart"></canvas>
+                        </div>
+                    </div>
+
+
+                    <div class="insights-card" id="insights">
+
+                        <h3>Business Highlights</h3>
+
+                        <div class="insight-item">
+                            <small>Top Sales Category</small>
+                            <h2 id="topCategory">Loading...</h2>
+                            <p>Highest revenue category</p>
+                        </div>
+
+                        <div class="insight-item">
+                            <small>Top Sales Region</small>
+                            <h2 id="topRegion">Loading...</h2>
+                            <p>Highest regional revenue</p>
+                        </div>
+
+                        <div class="insight-item">
+                            <small>Best Sales Year</small>
+                            <h2 id="bestYear">Loading...</h2>
+                            <p>Year with highest revenue</p>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <!-- Five charts -->
+                <div class="chart-grid">
+
+                    <div class="chart-card">
+                        <h3>Sales by Category</h3>
+                        <div class="chart-area">
+                            <canvas id="categoryChart"></canvas>
+                        </div>
+                    </div>
+
+
+                    <div class="chart-card">
+                        <h3>Sales by Region</h3>
+                        <div class="chart-area">
+                            <canvas id="regionChart"></canvas>
+                        </div>
+                    </div>
+
+
+                    <div class="chart-card">
+                        <h3>Profit by Category</h3>
+                        <div class="chart-area">
+                            <canvas id="profitChart"></canvas>
+                        </div>
+                    </div>
+
+
+                    <div class="chart-card">
+                        <h3>Return Rate by Category</h3>
+                        <div class="chart-area">
+                            <canvas id="returnChart"></canvas>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+
+            <!-- Order Details Table -->
+            <section class="orders-section" id="orders">
+
+                <div class="section-title">
+                    <div>
+                        <h2>Order Details</h2>
+                        <p>Search and view retail sales records</p>
+                    </div>
+                </div>
+
+
+                <div class="orders-toolbar">
+
+                    <input
+                        type="text"
+                        id="orderSearch"
+                        placeholder="Search order, customer, product or category..."
+                    >
+
+                    <button id="searchOrders">Search</button>
+
+                    <button id="exportOrders" class="export-button">
+                        Download CSV
+                    </button>
+
+                </div>
+
+
+                <div class="table-container">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Order ID</th>
+                                <th>Customer</th>
+                                <th>Order Date</th>
+                                <th>Category</th>
+                                <th>Product</th>
+                                <th>Quantity</th>
+                                <th>Sales (USD)</th>
+                                <th>Profit (USD)</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="ordersTable">
+
+                            <tr>
+                                <td colspan="8">Loading orders...</td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+
+                </div>
+
+
+                <p class="table-message" id="ordersMessage">
+                    Loading order records...
+                </p>
+
+            </section>
+
+
+            <!-- About -->
+            <section class="about" id="about">
+
+                <h2>About This Project</h2>
+
+                <p>
+                    Retail Sales Analysis is a data analysis project
+                    that studies sales, profit, products, customers
+                    and regional business performance.
+                </p>
+
+                <p>
+                    <b>Technologies Used:</b>
+                    HTML, CSS, JavaScript, Node.js, Express and MySQL.
+                </p>
+
+                <p>
+                    <b>Dataset:</b> Tableau Sample Superstore.
+                    All monetary values are displayed in USD.
+                </p>
+
+            </section>
+
+        </main>
+
+
+        <footer>
+            Retail Sales Analysis Project | Academic Project
+        </footer>
+
+    </div>
+
+</div>
+
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script src="js/script.js"></script>
+
+</body>
+</html>
